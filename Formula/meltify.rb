@@ -5,13 +5,13 @@
 class Meltify < Formula
   desc "Export compact Nostr/SSH/MELT seed material from Ed25519 OpenSSH keys"
   homepage "https://github.com/ZenTenApp/meltify"
-  version "0.1.33"
+  version "0.1.34"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Darwin_x86_64.tar.gz"
-      sha256 "99c9adf238c0c454441d4e83e9913b35c35508ca1883c1c396f94717319f27d7"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Darwin_x86_64.tar.gz"
+      sha256 "4486baf6f3a3615dfc3699f33ea8ef4e18f97339b8917f490f8f583f791c6923"
 
       define_method(:install) do
         bin.install "meltify"
@@ -20,6 +20,7 @@ class Meltify < Formula
         bin.install "meltify-monero"
         bin.install "meltify-polyseed"
         bin.install "meltify-info"
+        bin.install "meltify-totp"
         bin.install "meltify-pgp"
         bin.install "meltify-onion"
         bin.install "meltify-rsa"
@@ -36,6 +37,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-monero.bash" => "meltify-monero"
         bash_completion.install "completions/meltify-polyseed.bash" => "meltify-polyseed"
         bash_completion.install "completions/meltify-info.bash" => "meltify-info"
+        bash_completion.install "completions/meltify-totp.bash" => "meltify-totp"
         bash_completion.install "completions/meltify-pgp.bash" => "meltify-pgp"
         bash_completion.install "completions/meltify-onion.bash" => "meltify-onion"
         bash_completion.install "completions/meltify-rsa.bash" => "meltify-rsa"
@@ -52,6 +54,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-monero.zsh" => "_meltify-monero"
         zsh_completion.install "completions/meltify-polyseed.zsh" => "_meltify-polyseed"
         zsh_completion.install "completions/meltify-info.zsh" => "_meltify-info"
+        zsh_completion.install "completions/meltify-totp.zsh" => "_meltify-totp"
         zsh_completion.install "completions/meltify-pgp.zsh" => "_meltify-pgp"
         zsh_completion.install "completions/meltify-onion.zsh" => "_meltify-onion"
         zsh_completion.install "completions/meltify-rsa.zsh" => "_meltify-rsa"
@@ -68,6 +71,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-monero.fish"
         fish_completion.install "completions/meltify-polyseed.fish"
         fish_completion.install "completions/meltify-info.fish"
+        fish_completion.install "completions/meltify-totp.fish"
         fish_completion.install "completions/meltify-pgp.fish"
         fish_completion.install "completions/meltify-onion.fish"
         fish_completion.install "completions/meltify-rsa.fish"
@@ -84,6 +88,7 @@ class Meltify < Formula
         man1.install "manpages/meltify-monero.1.gz"
         man1.install "manpages/meltify-polyseed.1.gz"
         man1.install "manpages/meltify-info.1.gz"
+        man1.install "manpages/meltify-totp.1.gz"
         man1.install "manpages/meltify-pgp.1.gz"
         man1.install "manpages/meltify-onion.1.gz"
         man1.install "manpages/meltify-rsa.1.gz"
@@ -97,8 +102,8 @@ class Meltify < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Darwin_arm64.tar.gz"
-      sha256 "8b3130583e615448955d83526c4876f9b40dd919fc87a04f511f86234b59ecff"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Darwin_arm64.tar.gz"
+      sha256 "d00b45f92a27d940281e8b9721e8a135c675b52fe2c9f9113b9df0ee92e521d0"
 
       define_method(:install) do
         bin.install "meltify"
@@ -107,6 +112,7 @@ class Meltify < Formula
         bin.install "meltify-monero"
         bin.install "meltify-polyseed"
         bin.install "meltify-info"
+        bin.install "meltify-totp"
         bin.install "meltify-pgp"
         bin.install "meltify-onion"
         bin.install "meltify-rsa"
@@ -123,6 +129,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-monero.bash" => "meltify-monero"
         bash_completion.install "completions/meltify-polyseed.bash" => "meltify-polyseed"
         bash_completion.install "completions/meltify-info.bash" => "meltify-info"
+        bash_completion.install "completions/meltify-totp.bash" => "meltify-totp"
         bash_completion.install "completions/meltify-pgp.bash" => "meltify-pgp"
         bash_completion.install "completions/meltify-onion.bash" => "meltify-onion"
         bash_completion.install "completions/meltify-rsa.bash" => "meltify-rsa"
@@ -139,6 +146,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-monero.zsh" => "_meltify-monero"
         zsh_completion.install "completions/meltify-polyseed.zsh" => "_meltify-polyseed"
         zsh_completion.install "completions/meltify-info.zsh" => "_meltify-info"
+        zsh_completion.install "completions/meltify-totp.zsh" => "_meltify-totp"
         zsh_completion.install "completions/meltify-pgp.zsh" => "_meltify-pgp"
         zsh_completion.install "completions/meltify-onion.zsh" => "_meltify-onion"
         zsh_completion.install "completions/meltify-rsa.zsh" => "_meltify-rsa"
@@ -155,6 +163,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-monero.fish"
         fish_completion.install "completions/meltify-polyseed.fish"
         fish_completion.install "completions/meltify-info.fish"
+        fish_completion.install "completions/meltify-totp.fish"
         fish_completion.install "completions/meltify-pgp.fish"
         fish_completion.install "completions/meltify-onion.fish"
         fish_completion.install "completions/meltify-rsa.fish"
@@ -171,6 +180,7 @@ class Meltify < Formula
         man1.install "manpages/meltify-monero.1.gz"
         man1.install "manpages/meltify-polyseed.1.gz"
         man1.install "manpages/meltify-info.1.gz"
+        man1.install "manpages/meltify-totp.1.gz"
         man1.install "manpages/meltify-pgp.1.gz"
         man1.install "manpages/meltify-onion.1.gz"
         man1.install "manpages/meltify-rsa.1.gz"
@@ -187,8 +197,8 @@ class Meltify < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Linux_x86_64.tar.gz"
-      sha256 "8fd1565fded046c5d7a0421ee206f985d01ea70d8bdee9cd334303b72490f5be"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_x86_64.tar.gz"
+      sha256 "b6db79f630f329613bdd956fbc0632d35859e79d192fd021d00c561820a643a0"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
@@ -196,6 +206,7 @@ class Meltify < Formula
         bin.install "meltify-monero"
         bin.install "meltify-polyseed"
         bin.install "meltify-info"
+        bin.install "meltify-totp"
         bin.install "meltify-pgp"
         bin.install "meltify-onion"
         bin.install "meltify-rsa"
@@ -212,6 +223,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-monero.bash" => "meltify-monero"
         bash_completion.install "completions/meltify-polyseed.bash" => "meltify-polyseed"
         bash_completion.install "completions/meltify-info.bash" => "meltify-info"
+        bash_completion.install "completions/meltify-totp.bash" => "meltify-totp"
         bash_completion.install "completions/meltify-pgp.bash" => "meltify-pgp"
         bash_completion.install "completions/meltify-onion.bash" => "meltify-onion"
         bash_completion.install "completions/meltify-rsa.bash" => "meltify-rsa"
@@ -228,6 +240,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-monero.zsh" => "_meltify-monero"
         zsh_completion.install "completions/meltify-polyseed.zsh" => "_meltify-polyseed"
         zsh_completion.install "completions/meltify-info.zsh" => "_meltify-info"
+        zsh_completion.install "completions/meltify-totp.zsh" => "_meltify-totp"
         zsh_completion.install "completions/meltify-pgp.zsh" => "_meltify-pgp"
         zsh_completion.install "completions/meltify-onion.zsh" => "_meltify-onion"
         zsh_completion.install "completions/meltify-rsa.zsh" => "_meltify-rsa"
@@ -244,6 +257,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-monero.fish"
         fish_completion.install "completions/meltify-polyseed.fish"
         fish_completion.install "completions/meltify-info.fish"
+        fish_completion.install "completions/meltify-totp.fish"
         fish_completion.install "completions/meltify-pgp.fish"
         fish_completion.install "completions/meltify-onion.fish"
         fish_completion.install "completions/meltify-rsa.fish"
@@ -260,6 +274,7 @@ class Meltify < Formula
         man1.install "manpages/meltify-monero.1.gz"
         man1.install "manpages/meltify-polyseed.1.gz"
         man1.install "manpages/meltify-info.1.gz"
+        man1.install "manpages/meltify-totp.1.gz"
         man1.install "manpages/meltify-pgp.1.gz"
         man1.install "manpages/meltify-onion.1.gz"
         man1.install "manpages/meltify-rsa.1.gz"
@@ -273,8 +288,8 @@ class Meltify < Formula
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Linux_armv7.tar.gz"
-      sha256 "db8485af974e6676064792829841f31512f94f568f071ac387b2535068e019b5"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_armv7.tar.gz"
+      sha256 "bd2a2391373e301f9130c28cbdb02e9b02a5f879423396a852c8234d1fce344f"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
@@ -282,6 +297,7 @@ class Meltify < Formula
         bin.install "meltify-monero"
         bin.install "meltify-polyseed"
         bin.install "meltify-info"
+        bin.install "meltify-totp"
         bin.install "meltify-pgp"
         bin.install "meltify-onion"
         bin.install "meltify-rsa"
@@ -298,6 +314,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-monero.bash" => "meltify-monero"
         bash_completion.install "completions/meltify-polyseed.bash" => "meltify-polyseed"
         bash_completion.install "completions/meltify-info.bash" => "meltify-info"
+        bash_completion.install "completions/meltify-totp.bash" => "meltify-totp"
         bash_completion.install "completions/meltify-pgp.bash" => "meltify-pgp"
         bash_completion.install "completions/meltify-onion.bash" => "meltify-onion"
         bash_completion.install "completions/meltify-rsa.bash" => "meltify-rsa"
@@ -314,6 +331,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-monero.zsh" => "_meltify-monero"
         zsh_completion.install "completions/meltify-polyseed.zsh" => "_meltify-polyseed"
         zsh_completion.install "completions/meltify-info.zsh" => "_meltify-info"
+        zsh_completion.install "completions/meltify-totp.zsh" => "_meltify-totp"
         zsh_completion.install "completions/meltify-pgp.zsh" => "_meltify-pgp"
         zsh_completion.install "completions/meltify-onion.zsh" => "_meltify-onion"
         zsh_completion.install "completions/meltify-rsa.zsh" => "_meltify-rsa"
@@ -330,6 +348,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-monero.fish"
         fish_completion.install "completions/meltify-polyseed.fish"
         fish_completion.install "completions/meltify-info.fish"
+        fish_completion.install "completions/meltify-totp.fish"
         fish_completion.install "completions/meltify-pgp.fish"
         fish_completion.install "completions/meltify-onion.fish"
         fish_completion.install "completions/meltify-rsa.fish"
@@ -346,6 +365,7 @@ class Meltify < Formula
         man1.install "manpages/meltify-monero.1.gz"
         man1.install "manpages/meltify-polyseed.1.gz"
         man1.install "manpages/meltify-info.1.gz"
+        man1.install "manpages/meltify-totp.1.gz"
         man1.install "manpages/meltify-pgp.1.gz"
         man1.install "manpages/meltify-onion.1.gz"
         man1.install "manpages/meltify-rsa.1.gz"
@@ -359,8 +379,8 @@ class Meltify < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.33/meltify_0.1.33_Linux_arm64.tar.gz"
-      sha256 "b74aca977f32fbd95a81b08c2a3d7b7b0f148c137e03c7577b0f3ad838d679e1"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_arm64.tar.gz"
+      sha256 "24ab9c4209b2bed6fc663b4acc4f8416926a3573ecc260732ce7cd556d8aef58"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
@@ -368,6 +388,7 @@ class Meltify < Formula
         bin.install "meltify-monero"
         bin.install "meltify-polyseed"
         bin.install "meltify-info"
+        bin.install "meltify-totp"
         bin.install "meltify-pgp"
         bin.install "meltify-onion"
         bin.install "meltify-rsa"
@@ -384,6 +405,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-monero.bash" => "meltify-monero"
         bash_completion.install "completions/meltify-polyseed.bash" => "meltify-polyseed"
         bash_completion.install "completions/meltify-info.bash" => "meltify-info"
+        bash_completion.install "completions/meltify-totp.bash" => "meltify-totp"
         bash_completion.install "completions/meltify-pgp.bash" => "meltify-pgp"
         bash_completion.install "completions/meltify-onion.bash" => "meltify-onion"
         bash_completion.install "completions/meltify-rsa.bash" => "meltify-rsa"
@@ -400,6 +422,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-monero.zsh" => "_meltify-monero"
         zsh_completion.install "completions/meltify-polyseed.zsh" => "_meltify-polyseed"
         zsh_completion.install "completions/meltify-info.zsh" => "_meltify-info"
+        zsh_completion.install "completions/meltify-totp.zsh" => "_meltify-totp"
         zsh_completion.install "completions/meltify-pgp.zsh" => "_meltify-pgp"
         zsh_completion.install "completions/meltify-onion.zsh" => "_meltify-onion"
         zsh_completion.install "completions/meltify-rsa.zsh" => "_meltify-rsa"
@@ -416,6 +439,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-monero.fish"
         fish_completion.install "completions/meltify-polyseed.fish"
         fish_completion.install "completions/meltify-info.fish"
+        fish_completion.install "completions/meltify-totp.fish"
         fish_completion.install "completions/meltify-pgp.fish"
         fish_completion.install "completions/meltify-onion.fish"
         fish_completion.install "completions/meltify-rsa.fish"
@@ -432,6 +456,7 @@ class Meltify < Formula
         man1.install "manpages/meltify-monero.1.gz"
         man1.install "manpages/meltify-polyseed.1.gz"
         man1.install "manpages/meltify-info.1.gz"
+        man1.install "manpages/meltify-totp.1.gz"
         man1.install "manpages/meltify-pgp.1.gz"
         man1.install "manpages/meltify-onion.1.gz"
         man1.install "manpages/meltify-rsa.1.gz"
