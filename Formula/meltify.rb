@@ -5,13 +5,13 @@
 class Meltify < Formula
   desc "Export compact Nostr/SSH/MELT seed material from Ed25519 OpenSSH keys"
   homepage "https://github.com/ZenTenApp/meltify"
-  version "0.1.34"
+  version "0.1.35"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Darwin_x86_64.tar.gz"
-      sha256 "4486baf6f3a3615dfc3699f33ea8ef4e18f97339b8917f490f8f583f791c6923"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.35/meltify_0.1.35_Darwin_x86_64.tar.gz"
+      sha256 "76b7cf31ff1986b3b152c1a70994e44e6a1d367af897b9cf2ef3bf32ed0249a4"
 
       define_method(:install) do
         bin.install "meltify"
@@ -31,6 +31,7 @@ class Meltify < Formula
         bin.install "meltify-bitchat"
         bin.install "meltify-jks"
         bin.install "meltify-multisig"
+        bin.install "meltify-pq"
         bash_completion.install "completions/meltify.bash" => "meltify"
         bash_completion.install "completions/meltify-brave.bash" => "meltify-brave"
         bash_completion.install "completions/meltify-beldex.bash" => "meltify-beldex"
@@ -48,6 +49,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-bitchat.bash" => "meltify-bitchat"
         bash_completion.install "completions/meltify-jks.bash" => "meltify-jks"
         bash_completion.install "completions/meltify-multisig.bash" => "meltify-multisig"
+        bash_completion.install "completions/meltify-pq.bash" => "meltify-pq"
         zsh_completion.install "completions/meltify.zsh" => "_meltify"
         zsh_completion.install "completions/meltify-brave.zsh" => "_meltify-brave"
         zsh_completion.install "completions/meltify-beldex.zsh" => "_meltify-beldex"
@@ -65,6 +67,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-bitchat.zsh" => "_meltify-bitchat"
         zsh_completion.install "completions/meltify-jks.zsh" => "_meltify-jks"
         zsh_completion.install "completions/meltify-multisig.zsh" => "_meltify-multisig"
+        zsh_completion.install "completions/meltify-pq.zsh" => "_meltify-pq"
         fish_completion.install "completions/meltify.fish"
         fish_completion.install "completions/meltify-brave.fish"
         fish_completion.install "completions/meltify-beldex.fish"
@@ -82,6 +85,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-bitchat.fish"
         fish_completion.install "completions/meltify-jks.fish"
         fish_completion.install "completions/meltify-multisig.fish"
+        fish_completion.install "completions/meltify-pq.fish"
         man1.install "manpages/meltify.1.gz"
         man1.install "manpages/meltify-brave.1.gz"
         man1.install "manpages/meltify-beldex.1.gz"
@@ -99,11 +103,12 @@ class Meltify < Formula
         man1.install "manpages/meltify-bitchat.1.gz"
         man1.install "manpages/meltify-jks.1.gz"
         man1.install "manpages/meltify-multisig.1.gz"
+        man1.install "manpages/meltify-pq.1.gz"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Darwin_arm64.tar.gz"
-      sha256 "d00b45f92a27d940281e8b9721e8a135c675b52fe2c9f9113b9df0ee92e521d0"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.35/meltify_0.1.35_Darwin_arm64.tar.gz"
+      sha256 "2373c365369823207189cf3f733ea5068070310143e994d8c49d0be4188d83da"
 
       define_method(:install) do
         bin.install "meltify"
@@ -123,6 +128,7 @@ class Meltify < Formula
         bin.install "meltify-bitchat"
         bin.install "meltify-jks"
         bin.install "meltify-multisig"
+        bin.install "meltify-pq"
         bash_completion.install "completions/meltify.bash" => "meltify"
         bash_completion.install "completions/meltify-brave.bash" => "meltify-brave"
         bash_completion.install "completions/meltify-beldex.bash" => "meltify-beldex"
@@ -140,6 +146,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-bitchat.bash" => "meltify-bitchat"
         bash_completion.install "completions/meltify-jks.bash" => "meltify-jks"
         bash_completion.install "completions/meltify-multisig.bash" => "meltify-multisig"
+        bash_completion.install "completions/meltify-pq.bash" => "meltify-pq"
         zsh_completion.install "completions/meltify.zsh" => "_meltify"
         zsh_completion.install "completions/meltify-brave.zsh" => "_meltify-brave"
         zsh_completion.install "completions/meltify-beldex.zsh" => "_meltify-beldex"
@@ -157,6 +164,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-bitchat.zsh" => "_meltify-bitchat"
         zsh_completion.install "completions/meltify-jks.zsh" => "_meltify-jks"
         zsh_completion.install "completions/meltify-multisig.zsh" => "_meltify-multisig"
+        zsh_completion.install "completions/meltify-pq.zsh" => "_meltify-pq"
         fish_completion.install "completions/meltify.fish"
         fish_completion.install "completions/meltify-brave.fish"
         fish_completion.install "completions/meltify-beldex.fish"
@@ -174,6 +182,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-bitchat.fish"
         fish_completion.install "completions/meltify-jks.fish"
         fish_completion.install "completions/meltify-multisig.fish"
+        fish_completion.install "completions/meltify-pq.fish"
         man1.install "manpages/meltify.1.gz"
         man1.install "manpages/meltify-brave.1.gz"
         man1.install "manpages/meltify-beldex.1.gz"
@@ -191,14 +200,15 @@ class Meltify < Formula
         man1.install "manpages/meltify-bitchat.1.gz"
         man1.install "manpages/meltify-jks.1.gz"
         man1.install "manpages/meltify-multisig.1.gz"
+        man1.install "manpages/meltify-pq.1.gz"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_x86_64.tar.gz"
-      sha256 "b6db79f630f329613bdd956fbc0632d35859e79d192fd021d00c561820a643a0"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.35/meltify_0.1.35_Linux_x86_64.tar.gz"
+      sha256 "0b7788a10f8c9dbf27f8dd245c89aaa89bf40a6e330bb4c2891c9b77a9b20461"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
@@ -217,6 +227,7 @@ class Meltify < Formula
         bin.install "meltify-bitchat"
         bin.install "meltify-jks"
         bin.install "meltify-multisig"
+        bin.install "meltify-pq"
         bash_completion.install "completions/meltify.bash" => "meltify"
         bash_completion.install "completions/meltify-brave.bash" => "meltify-brave"
         bash_completion.install "completions/meltify-beldex.bash" => "meltify-beldex"
@@ -234,6 +245,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-bitchat.bash" => "meltify-bitchat"
         bash_completion.install "completions/meltify-jks.bash" => "meltify-jks"
         bash_completion.install "completions/meltify-multisig.bash" => "meltify-multisig"
+        bash_completion.install "completions/meltify-pq.bash" => "meltify-pq"
         zsh_completion.install "completions/meltify.zsh" => "_meltify"
         zsh_completion.install "completions/meltify-brave.zsh" => "_meltify-brave"
         zsh_completion.install "completions/meltify-beldex.zsh" => "_meltify-beldex"
@@ -251,6 +263,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-bitchat.zsh" => "_meltify-bitchat"
         zsh_completion.install "completions/meltify-jks.zsh" => "_meltify-jks"
         zsh_completion.install "completions/meltify-multisig.zsh" => "_meltify-multisig"
+        zsh_completion.install "completions/meltify-pq.zsh" => "_meltify-pq"
         fish_completion.install "completions/meltify.fish"
         fish_completion.install "completions/meltify-brave.fish"
         fish_completion.install "completions/meltify-beldex.fish"
@@ -268,6 +281,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-bitchat.fish"
         fish_completion.install "completions/meltify-jks.fish"
         fish_completion.install "completions/meltify-multisig.fish"
+        fish_completion.install "completions/meltify-pq.fish"
         man1.install "manpages/meltify.1.gz"
         man1.install "manpages/meltify-brave.1.gz"
         man1.install "manpages/meltify-beldex.1.gz"
@@ -285,11 +299,12 @@ class Meltify < Formula
         man1.install "manpages/meltify-bitchat.1.gz"
         man1.install "manpages/meltify-jks.1.gz"
         man1.install "manpages/meltify-multisig.1.gz"
+        man1.install "manpages/meltify-pq.1.gz"
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_armv7.tar.gz"
-      sha256 "bd2a2391373e301f9130c28cbdb02e9b02a5f879423396a852c8234d1fce344f"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.35/meltify_0.1.35_Linux_armv7.tar.gz"
+      sha256 "205a8f4deb91f3ff25c8bee52434d9f842c0d95685b7ea375e36e636a184273e"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
@@ -308,6 +323,7 @@ class Meltify < Formula
         bin.install "meltify-bitchat"
         bin.install "meltify-jks"
         bin.install "meltify-multisig"
+        bin.install "meltify-pq"
         bash_completion.install "completions/meltify.bash" => "meltify"
         bash_completion.install "completions/meltify-brave.bash" => "meltify-brave"
         bash_completion.install "completions/meltify-beldex.bash" => "meltify-beldex"
@@ -325,6 +341,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-bitchat.bash" => "meltify-bitchat"
         bash_completion.install "completions/meltify-jks.bash" => "meltify-jks"
         bash_completion.install "completions/meltify-multisig.bash" => "meltify-multisig"
+        bash_completion.install "completions/meltify-pq.bash" => "meltify-pq"
         zsh_completion.install "completions/meltify.zsh" => "_meltify"
         zsh_completion.install "completions/meltify-brave.zsh" => "_meltify-brave"
         zsh_completion.install "completions/meltify-beldex.zsh" => "_meltify-beldex"
@@ -342,6 +359,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-bitchat.zsh" => "_meltify-bitchat"
         zsh_completion.install "completions/meltify-jks.zsh" => "_meltify-jks"
         zsh_completion.install "completions/meltify-multisig.zsh" => "_meltify-multisig"
+        zsh_completion.install "completions/meltify-pq.zsh" => "_meltify-pq"
         fish_completion.install "completions/meltify.fish"
         fish_completion.install "completions/meltify-brave.fish"
         fish_completion.install "completions/meltify-beldex.fish"
@@ -359,6 +377,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-bitchat.fish"
         fish_completion.install "completions/meltify-jks.fish"
         fish_completion.install "completions/meltify-multisig.fish"
+        fish_completion.install "completions/meltify-pq.fish"
         man1.install "manpages/meltify.1.gz"
         man1.install "manpages/meltify-brave.1.gz"
         man1.install "manpages/meltify-beldex.1.gz"
@@ -376,11 +395,12 @@ class Meltify < Formula
         man1.install "manpages/meltify-bitchat.1.gz"
         man1.install "manpages/meltify-jks.1.gz"
         man1.install "manpages/meltify-multisig.1.gz"
+        man1.install "manpages/meltify-pq.1.gz"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.34/meltify_0.1.34_Linux_arm64.tar.gz"
-      sha256 "24ab9c4209b2bed6fc663b4acc4f8416926a3573ecc260732ce7cd556d8aef58"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.35/meltify_0.1.35_Linux_arm64.tar.gz"
+      sha256 "31a5b8250167fc5f5aef074ea0286097e10d3f7ac23736c9508dfcd9a479f0f5"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
@@ -399,6 +419,7 @@ class Meltify < Formula
         bin.install "meltify-bitchat"
         bin.install "meltify-jks"
         bin.install "meltify-multisig"
+        bin.install "meltify-pq"
         bash_completion.install "completions/meltify.bash" => "meltify"
         bash_completion.install "completions/meltify-brave.bash" => "meltify-brave"
         bash_completion.install "completions/meltify-beldex.bash" => "meltify-beldex"
@@ -416,6 +437,7 @@ class Meltify < Formula
         bash_completion.install "completions/meltify-bitchat.bash" => "meltify-bitchat"
         bash_completion.install "completions/meltify-jks.bash" => "meltify-jks"
         bash_completion.install "completions/meltify-multisig.bash" => "meltify-multisig"
+        bash_completion.install "completions/meltify-pq.bash" => "meltify-pq"
         zsh_completion.install "completions/meltify.zsh" => "_meltify"
         zsh_completion.install "completions/meltify-brave.zsh" => "_meltify-brave"
         zsh_completion.install "completions/meltify-beldex.zsh" => "_meltify-beldex"
@@ -433,6 +455,7 @@ class Meltify < Formula
         zsh_completion.install "completions/meltify-bitchat.zsh" => "_meltify-bitchat"
         zsh_completion.install "completions/meltify-jks.zsh" => "_meltify-jks"
         zsh_completion.install "completions/meltify-multisig.zsh" => "_meltify-multisig"
+        zsh_completion.install "completions/meltify-pq.zsh" => "_meltify-pq"
         fish_completion.install "completions/meltify.fish"
         fish_completion.install "completions/meltify-brave.fish"
         fish_completion.install "completions/meltify-beldex.fish"
@@ -450,6 +473,7 @@ class Meltify < Formula
         fish_completion.install "completions/meltify-bitchat.fish"
         fish_completion.install "completions/meltify-jks.fish"
         fish_completion.install "completions/meltify-multisig.fish"
+        fish_completion.install "completions/meltify-pq.fish"
         man1.install "manpages/meltify.1.gz"
         man1.install "manpages/meltify-brave.1.gz"
         man1.install "manpages/meltify-beldex.1.gz"
@@ -467,6 +491,7 @@ class Meltify < Formula
         man1.install "manpages/meltify-bitchat.1.gz"
         man1.install "manpages/meltify-jks.1.gz"
         man1.install "manpages/meltify-multisig.1.gz"
+        man1.install "manpages/meltify-pq.1.gz"
       end
     end
   end
