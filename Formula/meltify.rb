@@ -5,13 +5,13 @@
 class Meltify < Formula
   desc "Export compact Nostr/SSH/MELT seed material from Ed25519 OpenSSH keys"
   homepage "https://github.com/ZenTenApp/meltify"
-  version "0.1.37"
+  version "0.1.38"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Darwin_x86_64.tar.gz"
-      sha256 "e7cc0259dbcce0e94667ae4a8e66261903b681f45fee845e6f13fd96fe6d4a24"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Darwin_x86_64.tar.gz"
+      sha256 "23e71008e89aa7059db8175ef3faa0bd07b7f6f4f6adb2bcc10d9ca6b5061dce"
 
       define_method(:install) do
         bin.install "meltify"
@@ -107,8 +107,8 @@ class Meltify < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Darwin_arm64.tar.gz"
-      sha256 "9554b324aa0a40f7c58df3705387b7a9304da14264e3f788ab0c13e4373a01b1"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Darwin_arm64.tar.gz"
+      sha256 "2493c9da0b76b0a03e1aa93daebe7da53edf681dd2f265f32d118bfd49473f07"
 
       define_method(:install) do
         bin.install "meltify"
@@ -207,8 +207,8 @@ class Meltify < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Linux_x86_64.tar.gz"
-      sha256 "c4b6e3a31eab4dd41b166a1cd8840985242fda11a42e99dbf2ec7652e90b0cb2"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Linux_x86_64.tar.gz"
+      sha256 "a388b31f7ed12df00041f226b7a78bced887a0d7413b0767c7eb3772b42077bc"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
@@ -303,8 +303,8 @@ class Meltify < Formula
       end
     end
     if Hardware::CPU.arm? && !Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Linux_armv7.tar.gz"
-      sha256 "6359d79604eabd05b3fd91f56d98da999ca089406310bdf2e54b087649ad15ba"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Linux_armv7.tar.gz"
+      sha256 "8f6255dea358db6f45b689895aae90dc8f7630ef9b84ea39a6e8b7711ba580ed"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
@@ -399,8 +399,8 @@ class Meltify < Formula
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.37/meltify_0.1.37_Linux_arm64.tar.gz"
-      sha256 "df96f8fd2892d4c94f3c5f3532c63f8da51f947eee7f62e7d4a7c3b9f04528c9"
+      url "https://github.com/ZenTenApp/meltify/releases/download/v0.1.38/meltify_0.1.38_Linux_arm64.tar.gz"
+      sha256 "5374eb834f5862b35a01858f35cb88347bcfb8590de27836e883facf60cfe379"
       define_method(:install) do
         bin.install "meltify"
         bin.install "meltify-brave"
